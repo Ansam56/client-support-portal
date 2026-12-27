@@ -1,5 +1,6 @@
 import { createApp } from './app.js';
 import { env } from './config/env.js';
+import { pool } from './db/pool.js';
 
 const app = createApp();
 
@@ -10,7 +11,10 @@ const server = app.listen(env.PORT, () => {
 // Graceful shutdown: stop taking new requests, finish open ones, then exit.
 function shutdown(signal: string) {
   console.log(`${signal} received, shutting down...`);
-  server.close(() => process.exit(0));
+  server.close(async () => {
+    await pool.end(); // close database connections cleanly
+    process.exit(0);
+  });
 }
 process.on('SIGINT', () => shutdown('SIGINT'));
 process.on('SIGTERM', () => shutdown('SIGTERM'));

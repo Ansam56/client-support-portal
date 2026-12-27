@@ -7,11 +7,11 @@ import { errorHandler } from '../src/middleware/errorHandler.js';
 import { AppError } from '../src/utils/AppError.js';
 
 describe('GET /api/health', () => {
-  it('returns 200 and status ok', async () => {
+  it('returns 200 and reports the database as up', async () => {
     const res = await request(createApp()).get('/api/health');
 
     expect(res.status).toBe(200);
-    expect(res.body.status).toBe('ok');
+    expect(res.body).toMatchObject({ status: 'ok', database: 'up' });
   });
 });
 
