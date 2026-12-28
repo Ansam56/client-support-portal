@@ -5,7 +5,8 @@ export default defineConfig({
     environment: 'node',
     include: ['tests/**/*.test.ts'],
     // Tests read .env.test instead of .env (see src/config/env.ts).
-    env: { NODE_ENV: 'test' },
+    // BCRYPT_ROUNDS=4 keeps password hashing fast in tests (production uses 12).
+    env: { NODE_ENV: 'test', BCRYPT_ROUNDS: '4' },
     // Runs once before all tests: creates and migrates the test database.
     globalSetup: ['tests/globalSetup.ts'],
     // Runs inside every test file: closes the DB pool when the file finishes.
