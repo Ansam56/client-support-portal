@@ -1,0 +1,50 @@
+# Runs the whole stack: PostgreSQL 16, the Express API and the React app (nginx).
+#   docker compose up --build      then open http://localhost:8080
+# Optional settings can go in a .env file next to this one (see .env.example).
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: support_portal
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d support_portal"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  server:
+    build: ./server
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      DATABASE_URL: postgres://postgres:${POSTGRES_PASSWORD:-postgres}@db:5432/support_portal
+      # Change this for anything beyond a local demo.
+      JWT_SECRET: ${JWT_SECRET:-local-docker-demo-secret-change-me-0123456789}
+      JWT_EXPIRES_IN: 1d
+      CORS_ORIGIN: http://localhost:8080
+      # Leave empty to use the rule-based AI fallback.
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      AI_MODEL: ${AI_MODEL:-claude-opus-5-6}
+      # Seeds demo accounts and tickets on start-up (skipped if they already exist).
+      SEED_DEMO_DATA: ${SEED_DEMO_DATA:-true}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "4000:4000"
+
+  client:
+    build: ./client
+    depends_on:
+      server:
+        condition: service_healthy
+    ports:
+      - "8080:80"
+
+volumes:
+  pgdata:

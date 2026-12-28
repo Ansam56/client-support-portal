@@ -7,8 +7,10 @@ import { createUser } from '../modules/users/users.service.js';
 import type { Priority, Role, TicketStatus } from '../types/domain.js';
 import { AppError } from '../utils/AppError.js';
 
-if (env.NODE_ENV === 'production') {
-  console.error('Refusing to seed demo data in production.');
+// Demo data must never reach a real production database by accident.
+// docker-compose opts in explicitly with SEED_DEMO_DATA=true for the local demo.
+if (env.NODE_ENV === 'production' && process.env.SEED_DEMO_DATA !== 'true') {
+  console.error('Refusing to seed demo data in production (set SEED_DEMO_DATA=true to override).');
   process.exit(1);
 }
 
