@@ -4,6 +4,7 @@ import helmet from 'helmet';
 import { env } from './config/env.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 import { authRouter } from './modules/auth/auth.routes.js';
+import { ticketsRouter } from './modules/tickets/tickets.routes.js';
 import { usersRouter } from './modules/users/users.routes.js';
 import { healthRouter } from './routes/health.routes.js';
 
@@ -23,6 +24,7 @@ export function createApp() {
   app.use('/api/health', healthRouter);
   app.use('/api/auth', authRouter);
   app.use('/api/users', usersRouter);
+  app.use('/api/tickets', ticketsRouter);
 
   // 3. Fallbacks: must come after all routes
   app.use(notFoundHandler);
