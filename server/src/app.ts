@@ -3,6 +3,7 @@ import express from 'express';
 import helmet from 'helmet';
 import { env } from './config/env.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
+import { aiRouter } from './modules/ai/ai.routes.js';
 import { authRouter } from './modules/auth/auth.routes.js';
 import { statsRouter } from './modules/stats/stats.routes.js';
 import { ticketsRouter } from './modules/tickets/tickets.routes.js';
@@ -27,6 +28,7 @@ export function createApp() {
   app.use('/api/users', usersRouter);
   app.use('/api/tickets', ticketsRouter);
   app.use('/api/stats', statsRouter);
+  app.use('/api/ai', aiRouter);
 
   // 3. Fallbacks: must come after all routes
   app.use(notFoundHandler);

@@ -16,3 +16,7 @@ ticketsRouter.delete('/:id', requireRole('admin'), ticketsController.remove);
 
 ticketsRouter.get('/:id/comments', ticketsController.listComments);
 ticketsRouter.post('/:id/comments', ticketsController.addComment);
+
+// AI helpers for the support team
+ticketsRouter.post('/:id/ai/summary', requireRole('agent', 'admin'), ticketsController.aiSummary);
+ticketsRouter.post('/:id/ai/reply', requireRole('agent', 'admin'), ticketsController.aiReply);

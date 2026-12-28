@@ -1,5 +1,6 @@
 import type { Request, Response } from 'express';
 import { currentUser } from '../../middleware/auth.js';
+import * as aiService from '../ai/ai.service.js';
 import {
   createCommentSchema,
   createTicketSchema,
@@ -16,8 +17,27 @@ export async function list(req: Request, res: Response) {
 
 export async function create(req: Request, res: Response) {
   const input = createTicketSchema.parse(req.body);
-  const ticket = await ticketsService.createTicket(currentUser(req), input);
-  res.status(201).json({ ticket });
+  // Auto-suggest a priority (Claude or rules). It is stored as ai_suggested_priority and
+  // used as the priority when the customer did not pick one.
+  const suggestion = await aiService.suggestPriority(input.title, input.description);
+  const ticket = await ticketsService.createTicket(currentUser(req), input, suggestion.priority);
+  res.status(201).json({ ticket, prioritySuggestion: suggestion });
+}
+
+export async function aiSummary(req: Request, res: Response) {
+  const { id } = idParamSchema.parse(req.params);
+  const user = currentUser(req);
+  const ticket = await ticketsService.getTicketForUser(id, user);
+  const comments = await ticketsService.getCommentsForUser(id, user);
+  res.json({ summary: await aiService.summarizeTicket(ticket, comments) });
+}
+
+export async function aiReply(req: Request, res: Response) {
+  const { id } = idParamSchema.parse(req.params);
+  const user = currentUser(req);
+  const ticket = await ticketsService.getTicketForUser(id, user);
+  const comments = await ticketsService.getCommentsForUser(id, user);
+  res.json({ suggestion: await aiService.suggestReply(ticket, comments, user) });
 }
 
 export async function show(req: Request, res: Response) {

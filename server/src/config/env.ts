@@ -14,7 +14,13 @@ const envSchema = z.object({
   // bcrypt cost factor: each +1 doubles hashing time. Tests use a low value for speed.
   BCRYPT_ROUNDS: z.coerce.number().int().min(4).max(15).default(12),
   CORS_ORIGIN: z.string().default('http://localhost:5173'),
-  ANTHROPIC_API_KEY: z.string().optional(),
+  // Optional. When set, AI features call Claude; otherwise a rule-based fallback is used.
+  // An empty value (ANTHROPIC_API_KEY=) counts as "not set".
+  ANTHROPIC_API_KEY: z
+    .string()
+    .optional()
+    .transform((v) => v?.trim() || undefined),
+  AI_MODEL: z.string().default('claude-opus-5-6'),
 });
 
 const parsed = envSchema.safeParse(process.env);
