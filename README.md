@@ -9,15 +9,16 @@ Docker and CI.
 
 ## Screenshots
 
-> Replace these placeholders with real screenshots (put the images in `docs/screenshots/`).
+Screenshots of the main screens, taken from the running app with the seeded demo data:
 
-| Ticket list | Ticket detail (agent view) |
-|---|---|
-| ![Ticket list](docs/screenshots/tickets.png) | ![Ticket detail](docs/screenshots/ticket-detail.png) |
+- [Login](docs/screenshots/login.jpg): with one-click demo accounts
+- [Ticket list](docs/screenshots/ticket-list.jpg): admin view with search, filters and sorting
+- [Ticket details with AI](docs/screenshots/ticket-detail-ai.jpg): agent view with an internal note, AI summary and suggested reply
+- [Dashboard](docs/screenshots/dashboard.jpg): tickets by status and priority, unassigned count, average resolution time
+- [Admin users](docs/screenshots/admin-users.jpg): user list and the form for adding agents
+- [Mobile view](docs/screenshots/mobile-ticket-list.jpg): ticket list on a phone-size screen
 
-| Dashboard | New ticket with AI priority |
-|---|---|
-| ![Dashboard](docs/screenshots/dashboard.png) | ![New ticket](docs/screenshots/new-ticket.png) |
+All images are in [docs/screenshots/](docs/screenshots/).
 
 ## Features
 
