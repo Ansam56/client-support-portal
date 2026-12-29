@@ -5,7 +5,7 @@ handles them. Built with **React + Redux Toolkit** on the front end and **Node.j
 PostgreSQL** on the back end, with role-based access control, AI-assisted triage, integration tests,
 Docker and CI.
 
-![CI](https://github.com/<your-user>/client-support-portal/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/ansam56/client-support-portal/actions/workflows/ci.yml/badge.svg)
 
 ## Screenshots
 
